@@ -1,0 +1,511 @@
+@import "tailwindcss";
+
+:root {
+  /* Core palette */
+  --ruby: #9b1b30;
+  --ruby-deep: #7a1527;
+  --ruby-glow: #c2185b;
+  --crimson: #6e1023;
+  --rose-blush: #f8d7da;
+  --rose-soft: #fce4ec;
+  --rose-mist: #fff0f3;
+  --gold: #d4a855;
+  --gold-shimmer: #f5d47a;
+  --gold-light: #faecc8;
+  --gold-dark: #b8860b;
+  --cream: #fdf8f4;
+  --bg-dark: #1a0a10;
+  --bg-card: rgba(26, 10, 16, 0.58);
+  --text-primary: #fff5f7;
+  --text-secondary: #f0c0cc;
+  --border-glow: rgba(212, 168, 85, 0.3);
+}
+
+/* =========================================================================
+   Base Styles & Mobile Overflow Prevention
+   ========================================================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+}
+
+/* =========================================================================
+   Glassmorphism Cards
+   ========================================================================= */
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  box-shadow:
+    0 0 24px rgba(212, 168, 85, 0.08),
+    0 0 48px rgba(155, 27, 48, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+}
+
+.glass-card-result {
+  background: rgba(26, 10, 16, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 168, 85, 0.25);
+  box-shadow:
+    0 0 32px rgba(212, 168, 85, 0.1),
+    0 0 64px rgba(155, 27, 48, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 1rem;
+}
+
+@media (min-width: 640px) {
+  .glass-card,
+  .glass-card-result {
+    border-radius: 1.25rem;
+  }
+}
+
+/* =========================================================================
+   Background Gradient
+   ========================================================================= */
+
+.bg-aura {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(155, 27, 48, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(194, 24, 91, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212, 168, 85, 0.08) 0%, transparent 60%),
+    linear-gradient(170deg, #1a0a10 0%, #120610 40%, #0d0408 100%);
+  min-height: 100dvh;
+}
+
+/* =========================================================================
+   Keyframe Animations
+   ========================================================================= */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-18px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(12px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(1deg);
+  }
+  75% {
+    transform: translateY(16px) rotate(-1.5deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    filter: blur(1px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+@keyframes crystal-rotate {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.05);
+  }
+}
+
+/* =========================================================================
+   Animation Utility Classes
+   ========================================================================= */
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 9s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 12s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-heart-beat {
+  animation: heart-beat 2s ease-in-out infinite;
+}
+
+.animate-crystal-rotate {
+  animation: crystal-rotate 4s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Shimmer Button
+   ========================================================================= */
+
+.btn-shimmer {
+  background: linear-gradient(
+    135deg,
+    var(--ruby) 0%,
+    var(--ruby-glow) 30%,
+    var(--gold) 50%,
+    var(--ruby-glow) 70%,
+    var(--ruby) 100%
+  );
+  background-size: 300% 100%;
+  animation: shimmer 4s ease-in-out infinite;
+  transition: all 0.25s ease;
+  box-shadow:
+    0 4px 20px rgba(155, 27, 48, 0.4),
+    0 0 32px rgba(212, 168, 85, 0.15);
+  touch-action: manipulation;
+}
+
+.btn-shimmer:hover:not(:disabled) {
+  box-shadow:
+    0 6px 30px rgba(155, 27, 48, 0.6),
+    0 0 50px rgba(212, 168, 85, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-shimmer:disabled {
+  animation: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================================================
+   Loading Spinner
+   ========================================================================= */
+
+.loading-crystal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-crystal::before {
+  content: "";
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 168, 85, 0.3), transparent 70%);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Dropzone
+   ========================================================================= */
+
+.dropzone {
+  border: 2px dashed rgba(212, 168, 85, 0.35);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--gold);
+  background: rgba(212, 168, 85, 0.05);
+  box-shadow: inset 0 0 24px rgba(212, 168, 85, 0.05);
+  outline: none;
+}
+
+.dropzone.active {
+  border-color: var(--gold-shimmer);
+  background: rgba(212, 168, 85, 0.08);
+  box-shadow:
+    inset 0 0 32px rgba(212, 168, 85, 0.08),
+    0 0 18px rgba(212, 168, 85, 0.1);
+}
+
+/* =========================================================================
+   Markdown Result Styling (Responsive 320px -> Desktop)
+   ========================================================================= */
+
+.markdown-result {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .markdown-result {
+    font-size: 1rem;
+  }
+}
+
+.markdown-result h2 {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gold-shimmer);
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(212, 168, 85, 0.2);
+}
+
+@media (min-width: 640px) {
+  .markdown-result h2 {
+    font-size: 1.5rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.markdown-result h2:first-child {
+  margin-top: 0;
+}
+
+.markdown-result h3 {
+  font-family: var(--font-cormorant), "Cormorant Garamond", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--rose-blush);
+  margin-top: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+@media (min-width: 640px) {
+  .markdown-result h3 {
+    font-size: 1.3rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.markdown-result p {
+  line-height: 1.7;
+  margin-bottom: 0.7rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .markdown-result p {
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.markdown-result strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.markdown-result ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+
+.markdown-result ul li {
+  position: relative;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .markdown-result ul li {
+    padding-left: 1.5rem;
+    line-height: 1.7;
+  }
+}
+
+.markdown-result ul li::before {
+  content: "💎";
+  position: absolute;
+  left: 0;
+  font-size: 0.72rem;
+}
+
+.markdown-result hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 168, 85, 0.3),
+    rgba(155, 27, 48, 0.3),
+    transparent
+  );
+  margin: 1.25rem 0;
+}
+
+@media (min-width: 640px) {
+  .markdown-result hr {
+    margin: 1.5rem 0;
+  }
+}
+
+.markdown-result blockquote {
+  border-left: 3px solid var(--ruby-glow);
+  background: rgba(155, 27, 48, 0.12);
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  margin: 0.85rem 0;
+  color: var(--rose-blush);
+}
+
+@media (min-width: 640px) {
+  .markdown-result blockquote {
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+}
+
+/* =========================================================================
+   Scrollbar
+   ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(26, 10, 16, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 85, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 85, 0.5);
+}
+
+/* =========================================================================
+   Image Preview
+   ========================================================================= */
+
+.image-preview-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(212, 168, 85, 0.2);
+  box-shadow: 0 0 20px rgba(155, 27, 48, 0.15);
+}
+
+.image-preview-container img {
+  display: block;
+  max-height: 210px;
+  width: 100%;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .image-preview-container img {
+    max-height: 280px;
+  }
+}
